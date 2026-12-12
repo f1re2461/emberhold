@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- All rights reserved. Copying, scraping, mirroring and use of this page or its contents for AI training are not permitted. --><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai"><meta name="googlebot" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta name="copyright" content="All rights reserved. Copying, scraping, and use for AI training are not permitted."><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>f1re</title><meta name="claude:search" content="Personal link-in-bio page for f1re with a click to enter screen, ember particles, a tilting profile card and social links. Features rotating romantic lines and an F ♡ badge. The owner can edit the page and card backgrounds, colours, fonts, effects, music and links in the page."><meta name="claude:viewport-fit-sides" content="cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&amp;family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@700&amp;family=Space+Grotesk:wght@700&amp;family=Dancing+Script:wght@600&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;family=Montserrat:wght@400;600;700&amp;family=Cinzel:wght@400;700&amp;family=Oswald:wght@400;600;700&amp;family=Orbitron:wght@400;700&amp;family=Cormorant+Garamond:wght@500;700&amp;family=Caveat:wght@500;700&amp;family=Rajdhani:wght@500;700&amp;family=Pacifico&amp;family=Lobster&amp;family=Bebas+Neue&amp;family=Great+Vibes&amp;family=Sacramento&amp;family=Righteous&amp;family=Press+Start+2P&amp;display=swap"><style id="css">
+<title>f1re</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&amp;family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@700&amp;family=Space+Grotesk:wght@700&amp;family=Dancing+Script:wght@600&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;family=Montserrat:wght@400;600;700&amp;family=Cinzel:wght@400;700&amp;family=Oswald:wght@400;600;700&amp;family=Orbitron:wght@400;700&amp;family=Cormorant+Garamond:wght@500;700&amp;family=Caveat:wght@500;700&amp;family=Rajdhani:wght@500;700&amp;family=Pacifico&amp;family=Lobster&amp;family=Bebas+Neue&amp;family=Great+Vibes&amp;family=Sacramento&amp;family=Righteous&amp;family=Press+Start+2P&amp;display=swap"><style id="css">
 /* one centred card over a background layer and effect canvas, editor as a side drawer */
 :root{--bg:#0c0906;--card:rgba(24,18,11,.72);--fg:#f6eedd;--dim:#b3a586;--accent:#290052;--line:rgba(246,238,221,.14);--cardline:rgba(246,238,221,.14);--blur:10px;--radius:18px;--avr:50%;color-scheme:dark;
 --display:"Chakra Petch",system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--script:"Dancing Script",cursive;
@@ -237,18 +237,6 @@ addEventListener('resize',size);size();
   requestAnimationFrame(frame);
 })();
 
-function documentSource(){
-  const q=s=>document.getElementById(s).textContent;
-  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-  const search=document.querySelector('meta[name="claude:search"]')?.content||'';
-  const fonts=[...document.querySelectorAll('link[href^="https://fonts.googleapis.com"]')].map(l=>'<link rel="stylesheet" href="'+esc(l.href)+'">').join('');
-  return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>'
-  +'<title>'+esc(document.title)+'</title><meta name="claude:search" content="'+esc(search)+'"><meta name="claude:viewport-fit-sides" content="cover">'+fonts
-  +'<style id="css">'+q('css')+'</style><div id="app"></div>'
-  +'<script id="state" type="application/json">'+JSON.stringify(S).replace(/</g,'\\u003c')+'<\/script>'
-  +'<script id="main">'+q('main')+'<\/script></body></html>';
-}
-
 const shrink=(file,max,type)=>new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=el('canvas',{width:img.width*k,height:img.height*k});c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL(type,.85))};img.onerror=no;img.src=u});
 
 function editor(){
@@ -272,7 +260,7 @@ function editor(){
       if(f.size>32*1024*1024){status.textContent='Video must be under 32 MB. Compress it first.';return}
       status.textContent='Uploading video…';
       try{
-        const a=await window.claude?.use('assets');
+        const a=null;
         if(!a)throw {message:'Video upload needs editor access.'};
         const r=await a.upload(f);S.bgVideo=r.id;status.textContent='Video added. Press Save for everyone to keep it.';render();
       }catch(e){status.textContent=e?.code==='too_large'?'Video must be under 32 MB.':(e?.message||'Upload failed. Try again.')}
@@ -281,7 +269,7 @@ function editor(){
   };
   const readMusic=f=>new Promise((ok,no)=>{if(f.size>6e6)return no(new Error('Music must be under 6 MB. Trim or compress the MP3.'));const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
   const section=(title,...kids)=>{const d=el('details',{open:openSecs.has(title)},el('summary',{textContent:title}),...kids);d.ontoggle=()=>d.open?openSecs.add(title):openSecs.delete(title);return d};
-  const save=btn('Save for everyone',async()=>{save.disabled=true;status.textContent='Saving…';try{await canSave.publish(documentSource());status.textContent='Saved'}catch(e){status.textContent='Not saved: '+(e.message||e.code)}save.disabled=false},'main');
+  const save=btn('Save for everyone',async()=>{save.disabled=true;status.textContent='Saving…';try{await Promise.reject({message:"Saving is not available on this copy."});status.textContent='Saved'}catch(e){status.textContent='Not saved: '+(e.message||e.code)}save.disabled=false},'main');
   p.append(el('div',{className:'top'},el('h2',{textContent:'Edit page'}),save,btn('Close',()=>{p.remove();render();music()})),status);
 
   const linesBox=el('textarea',{rows:6,value:S.lines.join('\n')});linesBox.oninput=()=>{S.lines=linesBox.value.split('\n');render()};
@@ -314,13 +302,7 @@ render();
 if(S.enter){const b=el('button',{id:'enter',type:'button',textContent:'click to enter...'});b.onclick=()=>{entered=true;b.remove();render();music();if(vid.dataset.id)vid.play().catch(()=>{})};app.append(b)}
 else music();
 
-(async()=>{
-  if(!window.claude?.use)return;
-  const [artifact,user]=await Promise.all([claude.use('artifact'),claude.use('user')]);
-  if(!artifact||!(await user?.canEdit()))return;
-  canSave=artifact;
-  app.append(el('button',{id:'editbtn',className:'fab',type:'button',textContent:'Edit page',onclick:editor}));
-})();
+
 })();
 </script>
 <style>body{-webkit-user-select:none;user-select:none}img,video{-webkit-user-drag:none;pointer-events:none}input,textarea{-webkit-user-select:text;user-select:text}</style><script>document.addEventListener("contextmenu",function(e){e.preventDefault()});document.addEventListener("dragstart",function(e){e.preventDefault()});document.addEventListener("copy",function(e){if(!/^(INPUT|TEXTAREA)$/.test((e.target||{}).tagName))e.preventDefault()});</script></body></html>
